@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050b14">
+    <title>Scan Results | Cyber Shield</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Cyber Shield home"><span class="brand-mark" aria-hidden="true">盾</span><span>CYBER <strong>SHIELD</strong></span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="nav-link" href="/">Home</a>
+            <a class="nav-link" href="/#scanner">Scan &amp; Detect</a>
+            <a class="nav-link" href="/#library">Safety Library</a>
+            <a class="nav-link" href="/#safety">Safety Tips</a>
+        </nav>
+        <a class="header-action" href="/#scanner">New scan <span aria-hidden="true">→</span></a>
+    </header>
+
+    <main id="main-content" class="result-main">
+        <div class="result-intro">
+            <p class="eyebrow">CYBER SHIELD • PRELIMINARY CHECK</p>
+            <h1>Your scan results</h1>
+            <p>Review the warning signs below before deciding what to do next.</p>
+        </div>
+
+        <section class="result-card" aria-labelledby="result-status-title">
+            <div class="result-card-header">
+                <div>
+                    <p class="eyebrow">DETECTION SUMMARY</p>
+                    <h2 id="result-status-title">Analysis complete</h2>
+                </div>
+                <span class="result-symbol" aria-hidden="true">⌕</span>
+            </div>
+
+            <div class="submitted-block">
+                <h3>What you submitted</h3>
+                <p class="submitted-input">{{ original_input }}</p>
+            </div>
+
+            {% if result.status == "SUSPICIOUS" %}
+            <div class="status-panel status-suspicious" role="status" aria-live="polite">
+                <div class="status-main">
+                    <div class="status-big-icon" aria-hidden="true">✕</div>
+                    <div>
+                        <p class="status-label">SCAN RESULT</p>
+                        <h2 class="status">UNSAFE / SUSPICIOUS</h2>
+                        <p class="status-explanation">Red warning: suspicious signs were found. Do not click, download, pay or share personal details.</p>
+                    </div>
+                </div>
+                <div class="risk-score"><span>Risk score</span><strong>{{ result.risk_score }}</strong></div>
+            </div>
+            {% elif result.status == "SAFE" %}
+            <div class="status-panel status-safe" role="status" aria-live="polite">
+                <div class="status-main">
+                    <div class="status-big-icon" aria-hidden="true">✓</div>
+                    <div>
+                        <p class="status-label">SCAN RESULT</p>
+                        <h2 class="status">SAFE INDICATORS FOUND</h2>
+                        <p class="status-explanation">Green check: this scan did not find known warning signs. Still verify the sender and website before sharing sensitive information.</p>
+                    </div>
+                </div>
+                <div class="risk-score"><span>Risk score</span><strong>{{ result.risk_score }}</strong></div>
+            </div>
+            {% else %}
+            <div class="status-panel status-unverified" role="status" aria-live="polite">
+                <div class="status-main">
+                    <div class="status-big-icon" aria-hidden="true">?</div>
+                    <div>
+                        <p class="status-label">SCAN RESULT</p>
+                        <h2 class="status">NOT VERIFIED YET</h2>
+                        <p class="status-explanation">We could not confirm whether this is safe. Treat it carefully and check with the official source before acting.</p>
+                    </div>
+                </div>
+                <div class="risk-score"><span>Risk score</span><strong>{{ result.risk_score }}</strong></div>
+            </div>
+            {% endif %}
+
+            <div class="result-content-grid">
+                <section class="result-detail">
+                    <h3><span class="detail-icon warning-icon" aria-hidden="true">!</span> Why did we show this result?</h3>
+                    {% if result.reasons %}
+                        <ul>{% for reason in result.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+                    {% else %}
+                        <p>No specific warning signs were returned by this check.</p>
+                    {% endif %}
+                </section>
+
+                {% if result.observations %}
+                <section class="result-detail">
+                    <h3><span class="detail-icon info-icon" aria-hidden="true">i</span> Additional observations</h3>
+                    <ul>{% for observation in result.observations %}<li>{{ observation }}</li>{% endfor %}</ul>
+                </section>
+                {% endif %}
+
+                <section class="result-detail recommendations">
+                    <h3><span class="detail-icon safe-icon" aria-hidden="true">✓</span> What should you do?</h3>
+                    <ul>{% for tip in result.recommendations %}<li>{{ tip }}</li>{% endfor %}</ul>
+                </section>
+            </div>
+
+            <div class="result-disclaimer">
+                <strong>Remember: a scan is not a guarantee</strong>
+                <p>Cyber Shield uses preliminary rule-based analysis to identify possible warning signs. An absence of detected threats does not prove that a website or message is genuine or safe. When unsure, do not share personal or financial information.</p>
+            </div>
+            <div class="result-actions">
+                <a href="/#scanner" class="button button-primary">Scan another link or message <span aria-hidden="true">→</span></a>
+                <a href="/#library" class="text-link">Visit Safety Library <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">盾</span><span>CYBER <strong>SHIELD</strong></span></a>
+        <p>Digital safety and awareness for everyone.</p>
+        <p class="footer-note">A preliminary result is not a guarantee of safety.</p>
+        <span class="copyright">© 2026 Cyber Shield</span>
+    </footer>
+</body>
+</html>

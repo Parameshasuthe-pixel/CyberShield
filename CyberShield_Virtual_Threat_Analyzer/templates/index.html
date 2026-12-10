@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050b14">
+    <meta name="description" content="Cyber Shield helps people check suspicious messages and links and learn how to stay safe online.">
+    <title>Cyber Shield | Digital Safety for Everyone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Cyber Shield home">
+            <span class="brand-mark" aria-hidden="true">盾</span>
+            <span>CYBER <strong>SHIELD</strong></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="nav-link active" href="/">Home</a>
+            <a class="nav-link" href="#scanner">Scan &amp; Detect</a>
+            <a class="nav-link" href="#library">Safety Library</a>
+            <a class="nav-link" href="#safety">Safety Tips</a>
+        </nav>
+        <a class="header-action" href="#scanner"><span aria-hidden="true">⌕</span> Check a link</a>
+    </header>
+
+    <main id="main-content">
+        <section class="hero-section" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> DIGITAL SAFETY • FOR EVERYONE</p>
+                <h1 id="hero-title">Pause. Check.<br><span>Stay protected.</span></h1>
+                <p class="hero-description">Understand online threats, check suspicious messages and links, and learn safer ways to use the internet.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#scanner">Scan a message or link <span aria-hidden="true">→</span></a>
+                    <a class="text-link" href="#library">Explore safety library <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="trust-note"><span class="trust-icon" aria-hidden="true">✓</span> Simple guidance. Clear warning signs. Safer decisions.</div>
+            </div>
+
+        </section>
+
+        <section class="scanner-section section-wrap" id="scanner" aria-labelledby="scanner-title">
+            <div class="section-heading scanner-heading">
+                <p class="eyebrow">CHECK BEFORE YOU CLICK</p>
+                <h2 id="scanner-title">Something feel suspicious?</h2>
+                <p>Paste a link or message to look for common warning signs.</p>
+            </div>
+            <div class="scanner-panel">
+                <div class="scanner-panel-top">
+                    <div class="scanner-icon" aria-hidden="true">⌕</div>
+                    <div>
+                        <h3>Message &amp; link scanner</h3>
+                        <p>Check for signs that may need your attention.</p>
+                    </div>
+                    <span class="panel-status"><span class="live-dot"></span> READY TO CHECK</span>
+                </div>
+                <form action="/scan" method="POST" enctype="multipart/form-data" class="scan-form">
+                    <label class="visually-hidden" for="user_input">Suspicious link or message</label>
+                    <textarea id="user_input" name="user_input" placeholder="Paste a suspicious link or message here…" maxlength="10000"></textarea>
+                    <div class="qr-upload-row">
+                        <label for="qr_image">Or upload a QR-code image (PNG, JPG, WEBP; max 4 MB)</label>
+                        <input id="qr_image" name="qr_image" type="file" accept="image/png,image/jpeg,image/webp">
+                    </div>
+                    <div class="form-bottom">
+                        <p class="privacy-note"><span aria-hidden="true">ⓘ</span> Do not enter passwords, OTPs, PINs or private information.</p>
+                        <button class="button button-primary scan-button" type="submit">Scan now <span aria-hidden="true">→</span></button>
+                    </div>
+                </form>
+                <p class="scanner-disclaimer">This is a preliminary check for warning signs, not a guarantee that something is safe or unsafe.</p>
+            </div>
+        </section>
+
+        <section class="features-section section-wrap" aria-labelledby="features-title">
+            <div class="section-heading">
+                <p class="eyebrow">EXPLORE CYBER SHIELD</p>
+                <h2 id="features-title">A safer internet starts with understanding.</h2>
+                <p>Choose what you need. Every section is designed to be clear and easy to follow.</p>
+            </div>
+            <div class="feature-grid">
+                <a class="feature-card" href="#scanner">
+                    <span class="card-icon blue-icon" aria-hidden="true">↗</span>
+                    <h3>Link analysis</h3>
+                    <p>Look for unusual web addresses, misleading names and suspicious link patterns.</p>
+                    <span class="card-link">Check a link <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="feature-card" href="#scanner">
+                    <span class="card-icon green-icon" aria-hidden="true">☷</span>
+                    <h3>Message analysis</h3>
+                    <p>Look for pressure, unexpected requests, fake offers and other warning signs.</p>
+                    <span class="card-link">Check a message <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="feature-card" href="#library">
+                    <span class="card-icon violet-icon" aria-hidden="true">▤</span>
+                    <h3>Safety awareness</h3>
+                    <p>Learn how common scams work and what you can do to protect yourself.</p>
+                    <span class="card-link">Start learning <span aria-hidden="true">→</span></span>
+                </a>
+            </div>
+        </section>
+
+        <section class="library-section section-wrap" id="library" aria-labelledby="library-title">
+            <div class="section-heading library-heading">
+                <p class="eyebrow">LEARN • IDENTIFY • PROTECT</p>
+                <h2 id="library-title">Cyber Safety Library</h2>
+                <p>Explore common online threats, learn their warning signs and see what to do next.</p>
+            </div>
+            <div class="library-grid">
+                <article class="library-card">
+                    <div class="library-card-top"><span class="topic-icon">✉</span><span class="topic-label">MESSAGES &amp; EMAILS</span></div>
+                    <h3>Phishing scams</h3>
+                    <p>Fake emails, messages or websites may pretend to be trusted organisations to trick you into sharing information.</p>
+                    <h4>Warning signs</h4>
+                    <ul><li>Unexpected requests for personal details.</li><li>Links that imitate official websites.</li><li>Threatening or urgent language.</li></ul>
+                    <div class="safe-action"><strong>Stay safer</strong><p>Open the organisation's official website yourself instead of using an unexpected link.</p></div>
+                </article>
+                <article class="library-card">
+                    <div class="library-card-top"><span class="topic-icon">◎</span><span class="topic-label">SOCIAL MEDIA</span></div>
+                    <h3>Fake voting links</h3>
+                    <p>Fake contest or voting pages may copy social media login screens and ask for your account password.</p>
+                    <h4>Warning signs</h4>
+                    <ul><li>A voting page asks for your social media password.</li><li>An unfamiliar site copies a known login page.</li><li>An unexpected voting link arrives from an account.</li></ul>
+                    <div class="safe-action"><strong>Stay safer</strong><p>Never enter your social media password on a third-party voting or contest page.</p></div>
+                </article>
+                <article class="library-card">
+                    <div class="library-card-top"><span class="topic-icon">◇</span><span class="topic-label">OFFERS &amp; PRIZES</span></div>
+                    <h3>Reward and prize scams</h3>
+                    <p>Fake messages promise gifts, cashback or prizes to make people click links or share private information.</p>
+                    <h4>Warning signs</h4>
+                    <ul><li>Unexpected prize announcements.</li><li>Payment requested to claim a reward.</li><li>Unusual links asking for personal details.</li></ul>
+                    <div class="safe-action"><strong>Stay safer</strong><p>Check the offer through the company's official website or app.</p></div>
+                </article>
+                <article class="library-card">
+                    <div class="library-card-top"><span class="topic-icon">▣</span><span class="topic-label">BANKING &amp; PAYMENTS</span></div>
+                    <h3>Banking and OTP fraud</h3>
+                    <p>Scammers may pretend to be bank staff and use fake KYC updates, account warnings or payment requests.</p>
+                    <h4>Warning signs</h4>
+                    <ul><li>Requests for OTPs or UPI PINs.</li><li>Threats that your account will be blocked.</li><li>Unknown callers asking for banking details.</li></ul>
+                    <div class="safe-action"><strong>Stay safer</strong><p>Never share your OTP, UPI PIN or banking password with anyone.</p></div>
+                </article>
+                <article class="library-card">
+                    <div class="library-card-top"><span class="topic-icon">⌁</span><span class="topic-label">WEB ADDRESSES</span></div>
+                    <h3>Suspicious URLs</h3>
+                    <p>A link can look familiar while taking you to a different website. Learn to check the actual web address.</p>
+                    <h4>Warning signs</h4>
+                    <ul><li>Misspelled or misleading domain names.</li><li>Unexpected shortened links.</li><li>Unusual characters or unfamiliar domains.</li></ul>
+                    <div class="safe-action"><strong>Stay safer</strong><p>Check the domain carefully. HTTPS alone does not prove a website is genuine.</p></div>
+                </article>
+                <article class="library-card">
+                    <div class="library-card-top"><span class="topic-icon">◉</span><span class="topic-label">FAKE AUTHORITY CALLS</span></div>
+                    <h3>Digital arrest scams</h3>
+                    <p>Fraudsters pretend to be police or government officials and use fear or false accusations to demand money.</p>
+                    <h4>Warning signs</h4>
+                    <ul><li>Threats of arrest over a video call.</li><li>Requests to transfer money for verification.</li><li>Pressure to stay on a private call.</li></ul>
+                    <div class="safe-action"><strong>Stay safer</strong><p>Do not transfer money under pressure. End the call and verify independently.</p></div>
+                </article>
+                <article class="library-card">
+                    <div class="library-card-top"><span class="topic-icon">▱</span><span class="topic-label">MOBILE APPS</span></div>
+                    <h3>Malicious applications</h3>
+                    <p>Some apps may misuse permissions, collect information or perform actions you did not expect.</p>
+                    <h4>Warning signs</h4>
+                    <ul><li>An app asks for permissions it does not need.</li><li>It comes from an unknown download source.</li><li>It behaves strangely or shows unwanted activity.</li></ul>
+                    <div class="safe-action"><strong>Stay safer</strong><p>Use trusted app stores, review permissions and remove apps you do not trust.</p></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="safety-section section-wrap" id="safety" aria-labelledby="safety-title">
+            <div class="safety-panel">
+                <div class="safety-copy">
+                    <p class="eyebrow">SMALL STEPS • STRONGER SAFETY</p>
+                    <h2 id="safety-title">Before you tap, take a moment.</h2>
+                    <p>When something feels unusual, slow down. A few simple checks can help you avoid common online tricks.</p>
+                </div>
+                <div class="safety-list">
+                    <p><span>01</span> Never share passwords, OTPs or UPI PINs.</p>
+                    <p><span>02</span> Check unexpected links before opening them.</p>
+                    <p><span>03</span> Verify urgent requests through another trusted channel.</p>
+                    <p><span>04</span> Download apps from trusted sources and review permissions.</p>
+                    <p><span>05</span> Report suspected cybercrime through official channels.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">盾</span><span>CYBER <strong>SHIELD</strong></span></a>
+        <p>Digital safety and awareness for everyone.</p>
+        <p class="footer-note">Cyber Shield provides preliminary checks and educational information. A result cannot guarantee that a link or message is safe.</p>
+        <span class="copyright">© 2026 Cyber Shield</span>
+    </footer>
+</body>
+</html>
